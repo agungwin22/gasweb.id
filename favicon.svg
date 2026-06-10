@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="wrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background rounded square -->
+  <rect x="2" y="2" width="44" height="44" rx="11" ry="11" fill="url(#bgGrad)" stroke="url(#wrGrad)" stroke-width="0.5" stroke-opacity="0.3"/>
+  
+  <!-- Letter W -->
+  <path 
+    d="M10 14 L16 34 L24 20 L32 34 L38 14 L34 14 L30 28 L24 17 L18 28 L14 14 Z" 
+    fill="url(#wrGrad)"
+    stroke="url(#wrGrad)"
+    stroke-width="0.5"
+    stroke-linejoin="round"
+  />
+</svg>

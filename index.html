@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GasWeb.id — Jasa Pembuatan Website UMKM Profesional, Cepat & Terjangkau</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/space-grotesk@latest/latin.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/latin.css" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          display: ['"Space Grotesk"', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            yellow: '#FACC15',
+            yellowDark: '#EAB308',
+            red: '#EF4444',
+            redDark: '#DC2626',
+          },
+        },
+        animation: {
+          'float': 'float 6s ease-in-out infinite',
+          'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+          'slide-up': 'slideUp 0.8s ease-out forwards',
+          'fade-in': 'fadeIn 1s ease-out forwards',
+          'marquee': 'marquee 30s linear infinite',
+        },
+        keyframes: {
+          float: {
+            '0%, 100%': { transform: 'translateY(0px)' },
+            '50%': { transform: 'translateY(-20px)' },
+          },
+          pulseGlow: {
+            '0%, 100%': { boxShadow: '0 0 40px rgba(250, 204, 21, 0.4)' },
+            '50%': { boxShadow: '0 0 80px rgba(250, 204, 21, 0.8)' },
+          },
+          slideUp: {
+            '0%': { opacity: '0', transform: 'translateY(30px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          },
+          fadeIn: {
+            '0%': { opacity: '0' },
+            '100%': { opacity: '1' },
+          },
+          marquee: {
+            '0%': { transform: 'translateX(0)' },
+            '100%': { transform: 'translateX(-50%)' },
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * { -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  .text-gradient-yellow-red {
+    background: linear-gradient(90deg, #FACC15 0%, #EF4444 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-red-yellow {
+    background: linear-gradient(90deg, #EF4444 0%, #FACC15 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-glow-yellow {
+    background: #FACC15;
+    color: #000;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+  }
+  .btn-glow-yellow:hover {
+    background: #EAB308;
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.6);
+    transform: translateY(-2px);
+  }
+  .btn-glow-red {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  .btn-glow-red:hover {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s ease;
+  }
+  .glass:hover {
+    border-color: rgba(250, 204, 21, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-4px);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .orb-yellow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-red {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.2) 0%, transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
+
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-item.active .faq-answer { max-height: 500px; }
+  .faq-item.active .faq-icon { transform: rotate(45deg); color: #FACC15; }
+  .faq-icon { transition: transform 0.3s ease; }
+
+  .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+
+  .pricing-popular {
+    background: linear-gradient(180deg, rgba(250,204,21,0.1) 0%, rgba(239,68,68,0.05) 100%);
+    border: 2px solid #FACC15 !important;
+    box-shadow: 0 0 60px rgba(250, 204, 21, 0.25);
+  }
+
+  .noise::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .tilt { transition: transform 0.5s ease; }
+  .tilt:hover { transform: perspective(1000px) rotateY(-5deg) rotateX(5deg) scale(1.02); }
+
+  .icon-bg-yellow { background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); }
+  .icon-bg-red { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+  .icon-bg-mix { background: linear-gradient(135deg, #FACC15 0%, #EF4444 100%); }
+
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Coming soon badge */
+  .coming-soon {
+    background: linear-gradient(135deg, rgba(250,204,21,0.2) 0%, rgba(239,68,68,0.2) 100%);
+    border: 1px dashed rgba(250, 204, 21, 0.5);
+  }
+</style>
+</head>
+<body class="relative">
+
+<!-- Background Orbs -->
+<div class="orb-yellow" style="top: -200px; left: -200px;"></div>
+<div class="orb-red" style="top: 400px; right: -200px;"></div>
+<div class="orb-yellow" style="top: 1400px; left: 30%;"></div>
+<div class="orb-red" style="top: 2400px; right: 10%;"></div>
+<div class="orb-yellow" style="top: 3800px; left: -100px;"></div>
+
+<!-- ==================== 1. NAVBAR ==================== -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-brand-yellow to-brand-red flex items-center justify-center font-display font-bold text-black text-lg md:text-xl shadow-lg shadow-brand-yellow/30">
+          W
+        </div>
+        <span class="font-display font-bold text-xl md:text-2xl">
+          GasWeb<span class="text-brand-yellow">.id</span>
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#layanan" class="text-sm text-gray-300 hover:text-brand-yellow transition">Layanan</a>
+        <a href="#kenapa" class="text-sm text-gray-300 hover:text-brand-yellow transition">Keunggulan</a>
+        <a href="#portfolio" class="text-sm text-gray-300 hover:text-brand-yellow transition">Portfolio</a>
+        <a href="#harga" class="text-sm text-gray-300 hover:text-brand-yellow transition">Harga</a>
+        <a href="#faq" class="text-sm text-gray-300 hover:text-brand-yellow transition">FAQ</a>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#kontak" class="btn-glow-yellow px-5 py-2.5 rounded-full text-sm font-semibold">
+          Konsultasi Gratis →
+        </a>
+      </div>
+
+      <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10">
+        <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="lg:hidden hidden pb-6 pt-2">
+      <div class="flex flex-col gap-3">
+        <a href="#layanan" class="text-gray-300 hover:text-brand-yellow py-2 px-3 rounded-lg hover:bg-white/5 transition">Layanan</a>
+        <a href="#kenapa" class="text-gray-300 hover:text-brand-yellow py-2 px-3 rounded-lg hover:bg-white/5 transition">Keunggulan</a>
+        <a href="#portfolio" class="text-gray-300 hover:text-brand-yellow py-2 px-3 rounded-lg hover:bg-white/5 transition">Portfolio</a>
+        <a href="#harga" class="text-gray-300 hover:text-brand-yellow py-2 px-3 rounded-lg hover:bg-white/5 transition">Harga</a>
+        <a href="#faq" class="text-gray-300 hover:text-brand-yellow py-2 px-3 rounded-lg hover:bg-white/5 transition">FAQ</a>
+        <a href="#kontak" class="btn-glow-yellow px-5 py-3 rounded-full text-sm font-semibold text-center mt-2">Konsultasi Gratis →</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== 2. HERO SECTION ==================== -->
+<section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-grid noise">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left -->
+      <div class="animate-slide-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-brand-yellow/30 mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+          <span class="text-xs text-brand-yellow font-medium">🔥 Spesialis Website UMKM Indonesia</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
+          UMKM Naik Kelas dengan <span class="text-gradient-yellow-red">Website Profesional</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-gray-400 mb-8 max-w-xl leading-relaxed">
+          Punya warung, toko, atau jasa? Kini saatnya bisnis Anda punya website sendiri — tampil lebih kredibel, dapat lebih banyak pelanggan, buka 24 jam non-stop.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <a href="#harga" class="btn-glow-yellow px-7 py-4 rounded-full font-semibold text-center flex items-center justify-center gap-2">
+            Lihat Paket
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#kontak" class="px-7 py-4 rounded-full font-semibold border border-white/20 hover:border-brand-red hover:text-brand-red transition text-center flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Hubungi Kami
+          </a>
+        </div>
+
+        <!-- Mini trust row -->
+        <div class="flex flex-wrap items-center gap-6 text-sm">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full icon-bg-red flex items-center justify-center text-black text-xl">⚡</div>
+            <span class="text-gray-400">Proses cepat & transparan</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full icon-bg-yellow flex items-center justify-center text-white text-xl">💯</div>
+            <span class="text-gray-400">Kepuasan diutamakan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="relative animate-fade-in">
+        <div class="relative z-10 tilt">
+          <img src="image/banner-webkuai.png" alt="Webku.ai Hero" class="w-full max-w-lg mx-auto animate-float rounded-2xl" />
+        </div>
+        <div class="absolute top-4 -left-2 md:left-0 glass rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay: -2s;">
+          <div class="w-10 h-10 rounded-full icon-bg-yellow flex items-center justify-center text-black">⚡</div>
+          <div>
+            <div class="text-xs text-gray-400">Loading Time</div>
+            <div class="font-display font-bold text-sm">Cepat & Ringan</div>
+          </div>
+        </div>
+        <div class="absolute bottom-10 -right-2 md:right-0 glass rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay: -4s;">
+          <div class="w-10 h-10 rounded-full icon-bg-red flex items-center justify-center text-white">🚀</div>
+          <div>
+            <div class="text-xs text-gray-400">Siap Online</div>
+            <div class="font-display font-bold text-sm">Dalam Hitungan Hari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 4. LAYANAN ==================== -->
+<section id="layanan" class="py-20 md:py-28 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="section-number bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow mb-4">🛠️ LAYANAN KAMI</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        Solusi Website untuk <span class="text-gradient-yellow-red">Setiap Jenis Usaha</span>
+      </h2>
+      <p class="text-gray-400">Apapun bisnis Anda — kuliner, fashion, jasa, atau properti — kami punya solusi website yang pas dan terjangkau.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <div class="glass rounded-2xl p-6 relative overflow-hidden group">
+        <div class="w-14 h-14 rounded-xl icon-bg-yellow flex items-center justify-center text-black text-2xl mb-5 group-hover:scale-110 transition">🎯</div>
+        <h3 class="font-display font-bold text-xl mb-2">Landing Page</h3>
+        <p class="text-sm text-gray-400 mb-4 leading-relaxed">1 halaman promosi fokus konversi — cocok untuk produk atau campaign UMKM.</p>
+        <div class="text-brand-yellow text-sm font-semibold flex items-center gap-1">
+          Mulai Rp 999rb
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6 relative overflow-hidden group">
+        <div class="w-14 h-14 rounded-xl icon-bg-red flex items-center justify-center text-white text-2xl mb-5 group-hover:scale-110 transition">🏢</div>
+        <h3 class="font-display font-bold text-xl mb-2">Company Profile</h3>
+        <p class="text-sm text-gray-400 mb-4 leading-relaxed">Website perusahaan / CV / toko yang bikin bisnis Anda terlihat profesional.</p>
+        <div class="text-brand-red text-sm font-semibold flex items-center gap-1">
+          Mulai Rp 2.5jt
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6 relative overflow-hidden group">
+        <div class="w-14 h-14 rounded-xl icon-bg-mix flex items-center justify-center text-black text-2xl mb-5 group-hover:scale-110 transition">🛒</div>
+        <h3 class="font-display font-bold text-xl mb-2">Toko Online</h3>
+        <p class="text-sm text-gray-400 mb-4 leading-relaxed">E-commerce lengkap dengan katalog, keranjang, pembayaran, dan ongkir otomatis.</p>
+        <div class="text-brand-yellow text-sm font-semibold flex items-center gap-1">
+          Mulai Rp 4.5jt
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-6 relative overflow-hidden group">
+        <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center text-black text-2xl mb-5 group-hover:scale-110 transition">📅</div>
+        <h3 class="font-display font-bold text-xl mb-2">Booking & Jasa</h3>
+        <p class="text-sm text-gray-400 mb-4 leading-relaxed">Website dengan sistem booking online — cocok untuk salon, villa, bengkel, dll.</p>
+        <div class="text-brand-red text-sm font-semibold flex items-center gap-1">
+          Mulai Rp 3.5jt
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. KENAPA WEBKU.AI ==================== -->
+<section id="kenapa" class="py-20 md:py-28 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="section-number bg-brand-red/10 border border-brand-red/30 text-brand-red mb-4">💡 KENAPA WEBKU.AI?</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        4 Alasan UMKM <span class="text-gradient-red-yellow">Pilih Kami</span>
+      </h2>
+      <p class="text-gray-400">Kami paham kebutuhan UMKM Indonesia. Makanya kami fokus pada 4 hal yang paling penting untuk Anda.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <div class="glass rounded-2xl p-7 relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-8xl font-display font-black text-white/5 leading-none">01</div>
+        <div class="w-14 h-14 rounded-xl icon-bg-yellow flex items-center justify-center text-black text-2xl mb-5">⚡</div>
+        <h3 class="font-display font-bold text-xl mb-2">Cepat Jadi</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Website siap online dalam 3–7 hari kerja. Nggak perlu tunggu berbulan-bulan buat mulai jualan.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-7 relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-8xl font-display font-black text-white/5 leading-none">02</div>
+        <div class="w-14 h-14 rounded-xl icon-bg-red flex items-center justify-center text-white text-2xl mb-5">💰</div>
+        <h3 class="font-display font-bold text-xl mb-2">Terjangkau</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Mulai Rp 999rb aja sudah punya website profesional. Harga pas untuk UMKM yang baru mulai.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-7 relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-8xl font-display font-black text-white/5 leading-none">03</div>
+        <div class="w-14 h-14 rounded-xl icon-bg-mix flex items-center justify-center text-black text-2xl mb-5">🤖</div>
+        <h3 class="font-display font-bold text-xl mb-2">Pakai AI</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Kami gunakan teknologi AI untuk copywriting, SEO, dan optimasi — hasilnya lebih cepat & maksimal.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-7 relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-8xl font-display font-black text-white/5 leading-none">04</div>
+        <div class="w-14 h-14 rounded-xl bg-white flex items-center justify-center text-black text-2xl mb-5">🤝</div>
+        <h3 class="font-display font-bold text-xl mb-2">Support After Launch</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">Bingung update konten? Tim kami tetap dampingi setelah website jadi. Tanya jawab gratis selamanya.</p>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 reveal">
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="font-display font-bold text-4xl text-brand-yellow">3–7</div>
+        <div class="text-xs text-gray-400 mt-1">Hari Pengerjaan</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="font-display font-bold text-4xl text-brand-red">24/7</div>
+        <div class="text-xs text-gray-400 mt-1">Support Siap Bantu</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="font-display font-bold text-4xl text-brand-yellow">100%</div>
+        <div class="text-xs text-gray-400 mt-1">Mobile Responsive</div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="font-display font-bold text-4xl text-brand-red">SSL</div>
+        <div class="text-xs text-gray-400 mt-1">Aman & Terpercaya</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. PORTFOLIO / HASIL KERJA ==================== -->
+<section id="portfolio" class="py-20 md:py-28 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="section-number bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow mb-4">📸 PORTFOLIO</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        Contoh Hasil <span class="text-gradient-yellow-red">Kerja Kami</span>
+      </h2>
+      <p class="text-gray-400">Berikut beberapa contoh desain website yang bisa kami buat untuk bisnis Anda.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+      <!-- Project 1 - Kuliner -->
+      <div class="group relative overflow-hidden rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition cursor-pointer">
+        <div class="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-900 to-black">
+          <img src="https://image.qwenlm.ai/public_source/f191526e-1a5d-43e5-936d-be7ccac4c963/198bde13b-28bc-431d-9d73-10c668a4bd55.png" alt="Contoh Kuliner" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="p-5 bg-black/80 backdrop-blur">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-brand-yellow/20 text-brand-yellow">🍜 Kuliner</span>
+            <span class="text-xs text-gray-500">Landing Page</span>
+          </div>
+          <h3 class="font-display font-bold text-lg">Contoh Website Resto</h3>
+          <p class="text-sm text-gray-400 mt-1">Desain modern untuk bisnis kuliner</p>
+        </div>
+      </div>
+
+      <!-- Project 2 - Fashion -->
+      <div class="group relative overflow-hidden rounded-2xl border border-white/10 hover:border-brand-red/50 transition cursor-pointer">
+        <div class="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-900 to-black">
+          <img src="https://image.qwenlm.ai/public_source/f191526e-1a5d-43e5-936d-be7ccac4c963/1a958d6da-6004-401d-b315-9481e307b483.png" alt="Contoh Fashion" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="p-5 bg-black/80 backdrop-blur">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-brand-red/20 text-brand-red">👗 Fashion</span>
+            <span class="text-xs text-gray-500">E-Commerce</span>
+          </div>
+          <h3 class="font-display font-bold text-lg">Contoh Toko Online</h3>
+          <p class="text-sm text-gray-400 mt-1">E-commerce fashion dengan katalog lengkap</p>
+        </div>
+      </div>
+
+      <!-- Project 3 - Coffee -->
+      <div class="group relative overflow-hidden rounded-2xl border border-white/10 hover:border-brand-yellow/50 transition cursor-pointer">
+        <div class="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-900 to-black">
+          <img src="https://image.qwenlm.ai/public_source/f191526e-1a5d-43e5-936d-be7ccac4c963/112c21031-7b93-4338-b1f6-112734798c1f.png" alt="Contoh Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        </div>
+        <div class="p-5 bg-black/80 backdrop-blur">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs px-2 py-1 rounded-full bg-white/20 text-white">☕ Coffee Shop</span>
+            <span class="text-xs text-gray-500">Company Profile</span>
+          </div>
+          <h3 class="font-display font-bold text-lg">Contoh Coffee Shop</h3>
+          <p class="text-sm text-gray-400 mt-1">Website brand dengan cerita yang kuat</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <div class="coming-soon inline-block px-6 py-4 rounded-2xl">
+        <p class="text-sm text-brand-yellow font-semibold mb-2">📌 Portfolio Segera Hadir</p>
+        <p class="text-xs text-gray-400">Kami sedang mengerjakan project pertama. Hubungi kami untuk jadi klien pertama!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 7. PAKET HARGA ==================== -->
+<section id="harga" class="py-20 md:py-28 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="section-number bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow mb-4">💎 PAKET HARGA</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        Pilih Paket <span class="text-gradient-yellow-red">Sesuai Budget</span> Anda
+      </h2>
+      <p class="text-gray-400">Harga transparan, tanpa biaya tersembunyi. Domain & hosting sudah termasuk dalam paket.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 reveal">
+      <!-- Starter -->
+      <div class="glass rounded-3xl p-8 relative">
+        <div class="mb-6">
+          <div class="text-xs text-brand-yellow font-semibold mb-2">PAKET PEMULA</div>
+          <h3 class="font-display font-bold text-xl mb-1">Starter UMKM</h3>
+          <p class="text-sm text-gray-400">Cocok untuk bisnis yang baru mulai go-online</p>
+        </div>
+        <div class="mb-6">
+          <div class="flex items-baseline gap-1">
+            <span class="text-sm text-gray-400">Rp</span>
+            <span class="font-display font-bold text-5xl">999</span>
+            <span class="text-sm text-gray-400">rb</span>
+          </div>
+          <div class="text-xs text-gray-500 mt-1">sekali bayar</div>
+        </div>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> 1-5 Halaman Website</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Desain Mobile Responsive</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Domain .com 1 Tahun</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> SSL & Hosting 1 Tahun</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Tombol WhatsApp & Form</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> 2x Revisi Desain</li>
+          <li class="flex items-start gap-2 text-gray-600"><span>✗</span> CMS Admin Panel</li>
+        </ul>
+        <a href="#kontak" class="block w-full py-3 rounded-full border border-white/20 hover:border-brand-yellow text-center font-semibold transition hover:text-brand-yellow">
+          Pilih Starter
+        </a>
+      </div>
+
+      <!-- Business (Popular) -->
+      <div class="glass pricing-popular rounded-3xl p-8 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-brand-yellow to-brand-red text-black text-xs font-bold">⭐ PALING LARIS</div>
+        <div class="mb-6">
+          <div class="text-xs text-brand-red font-semibold mb-2">PAKET BISNIS</div>
+          <h3 class="font-display font-bold text-xl mb-1">Business Pro</h3>
+          <p class="text-sm text-gray-400">Untuk UMKM yang serius scale-up</p>
+        </div>
+        <div class="mb-6">
+          <div class="flex items-baseline gap-1">
+            <span class="text-sm text-gray-400">Rp</span>
+            <span class="font-display font-bold text-5xl text-gradient-yellow-red">4.5</span>
+            <span class="text-sm text-gray-400">jt</span>
+          </div>
+          <div class="text-xs text-gray-500 mt-1">sekali bayar</div>
+        </div>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Hingga 15 Halaman</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Desain Premium Custom</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> CMS Admin (Edit Sendiri)</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> SEO + Google Analytics</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Blog & Katalog Produk</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Copywriting AI Included</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> 5x Revisi Desain</li>
+          <li class="flex items-start gap-2"><span class="text-brand-yellow mt-0.5">✓</span> Maintenance 6 Bulan</li>
+        </ul>
+        <a href="#kontak" class="block w-full py-3 rounded-full btn-glow-yellow text-center font-semibold">
+          Pilih Business Pro ⚡
+        </a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="glass rounded-3xl p-8 relative">
+        <div class="mb-6">
+          <div class="text-xs text-white/70 font-semibold mb-2">PAKET LENGKAP</div>
+          <h3 class="font-display font-bold text-xl mb-1">Toko Online</h3>
+          <p class="text-sm text-gray-400">Untuk jualan online full otomatis</p>
+        </div>
+        <div class="mb-6">
+          <div class="flex items-baseline gap-1">
+            <span class="text-sm text-gray-400">Rp</span>
+            <span class="font-display font-bold text-5xl">7.5</span>
+            <span class="text-sm text-gray-400">jt</span>
+          </div>
+          <div class="text-xs text-gray-500 mt-1">sekali bayar</div>
+        </div>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Unlimited Halaman</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> E-Commerce Lengkap</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Payment Gateway</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Ongkir Otomatis (JNE, dll)</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Voucher & Diskon</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Unlimited Revisi</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Training Admin 1-on-1</li>
+          <li class="flex items-start gap-2"><span class="text-brand-red mt-0.5">✓</span> Maintenance 1 Tahun</li>
+        </ul>
+        <a href="#kontak" class="block w-full py-3 rounded-full btn-glow-red text-center font-semibold">
+          Pilih Toko Online
+        </a>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-gray-500 mt-8 reveal">
+      Butuh paket custom? <a href="#kontak" class="text-brand-yellow font-semibold hover:underline">Hubungi kami</a> untuk penawaran khusus.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== 8. TESTIMONI ==================== -->
+<section class="py-20 md:py-28 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="section-number bg-brand-red/10 border border-brand-red/30 text-brand-red mb-4">💬 TESTIMONI</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        Testimoni <span class="text-gradient-red-yellow">Klien</span>
+      </h2>
+    </div>
+
+    <div class="reveal">
+      <div class="coming-soon max-w-2xl mx-auto text-center p-10 rounded-3xl">
+        <div class="text-6xl mb-4">💬</div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-brand-yellow">Testimoni Segera Hadir</h3>
+        <p class="text-gray-400 mb-6 leading-relaxed">
+          Kami sedang mengerjakan project pertama dan akan menambahkan testimoni dari klien nyata segera. Jadilah klien pertama kami dan dapatkan pengalaman terbaik!
+        </p>
+        <a href="#kontak" class="inline-flex items-center gap-2 px-6 py-3 rounded-full btn-glow-yellow font-semibold">
+          Jadi Klien Pertama
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 9. FAQ ==================== -->
+<section id="faq" class="py-20 md:py-28 relative">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <div class="section-number bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow mb-4">❓ FAQ</div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">
+        Pertanyaan <span class="text-gradient-yellow-red">Sering Ditanyakan</span>
+      </h2>
+      <p class="text-gray-400">Jawaban untuk pertanyaan yang paling sering ditanyakan oleh UMKM seperti Anda.</p>
+    </div>
+
+    <div class="space-y-4 reveal">
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Berapa lama proses pembuatan website?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Untuk paket Starter biasanya selesai 3-7 hari kerja. Paket Business 2-3 minggu, dan Toko Online 3-4 minggu tergantung kompleksitas dan kelengkapan materi dari Anda. Kami selalu kasih timeline jelas di awal.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Kalau saya nggak ngerti teknologi, gimana?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Tenang, itu justru spesialisasi kami! Banyak klien kami awalnya gaptek. Kami dampingi dari A-Z, bahkan bantu siapkan foto produk, tulisan, dan logo kalau belum punya. Untuk edit konten, kami kasih training video & panduan bahasa manusia (bukan bahasa programmer 😄).</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Bisa revisi desain berapa kali?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Paket Starter 2x revisi, Business 5x revisi, dan Toko Online unlimited revisi sampai Anda puas. Kami mau hasil akhirnya benar-benar sesuai dengan visi bisnis Anda.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Bagaimana sistem pembayarannya?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">DP 50% di awal untuk mulai project, pelunasan 50% setelah website siap go-live. Kami menerima transfer bank, e-wallet, dan QRIS.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Apakah saya bisa edit website sendiri?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Bisa banget! Untuk paket Business dan Toko Online, Anda dapat CMS admin panel yang user-friendly. Ganti teks, foto, produk, atau harga semudah edit status Facebook. Plus ada video tutorial + grup support.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Ada garansi setelah website jadi?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Ada! Kami kasih garansi bug fix 3 bulan untuk semua paket, plus maintenance gratis sesuai paket (6-12 bulan). Setelah itu Anda bisa langganan maintenance bulanan dengan harga terjangkau.</p>
+        </div>
+      </div>
+
+      <div class="faq-item glass rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left">
+          <span class="font-display font-semibold pr-4">Saya belum punya domain & hosting, gimana?</span>
+          <span class="faq-icon text-2xl text-brand-yellow flex-shrink-0">+</span>
+        </button>
+        <div class="faq-answer px-6">
+          <p class="text-gray-400 text-sm pb-5 leading-relaxed">Sudah termasuk dalam paket! Semua paket sudah termasuk domain .com 1 tahun + hosting 1 tahun. Anda tinggal duduk manis, kami urus semuanya dari pendaftaran sampai website online.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10. CTA FINAL ==================== -->
+<section id="kontak" class="py-20 md:py-28 relative">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="relative rounded-3xl overflow-hidden p-8 md:p-14 text-center reveal">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-yellow via-orange-500 to-brand-red opacity-95"></div>
+      <div class="absolute inset-0 bg-grid opacity-20"></div>
+      
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/20 backdrop-blur text-black text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-black animate-pulse"></span>
+          Konsultasi GRATIS · Tanpa Komitmen
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-6xl text-black mb-5 leading-tight">
+          Siap Punya Website <br/>Profesional Hari Ini?
+        </h2>
+        <p class="text-black/80 text-base md:text-lg mb-8 max-w-2xl mx-auto">
+          Ngobrol santai 15 menit aja sama tim kami. Kami bantu kasih rekomendasi paket terbaik sesuai kebutuhan & budget bisnis Anda.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
+          <a href="https://wa.me/6282322316366?text=Halo%20Webku.ai%2C%20saya%20mau%20konsultasi%20pembuatan%20website" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-black text-brand-yellow font-bold hover:bg-gray-900 transition shadow-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chat WhatsApp Sekarang
+          </a>
+          <a href="mailto:agunguchiha54@gmail.com" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-gray-100 transition shadow-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Email Kami
+          </a>
+        </div>
+        <p class="text-black/70 text-xs">⏰ Respon cepat di jam kerja</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 11. FOOTER ==================== -->
+<footer class="relative border-t border-white/10 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <a href="#" class="flex items-center gap-2 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-yellow to-brand-red flex items-center justify-center font-display font-bold text-black text-xl">W</div>
+          <span class="font-display font-bold text-2xl">Webku<span class="text-brand-yellow">.ai</span></span>
+        </a>
+        <p class="text-sm text-gray-400 max-w-md mb-6 leading-relaxed">
+          Partner digital terpercaya untuk UMKM Indonesia. Kami bantu Anda punya website profesional yang meningkatkan kredibilitas bisnis.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-lg border border-white/10 hover:border-brand-yellow hover:text-brand-yellow flex items-center justify-center transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-lg border border-white/10 hover:border-brand-yellow hover:text-brand-yellow flex items-center justify-center transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-lg border border-white/10 hover:border-brand-yellow hover:text-brand-yellow flex items-center justify-center transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold mb-4">Navigasi</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#layanan" class="hover:text-brand-yellow transition">Layanan</a></li>
+          <li><a href="#kenapa" class="hover:text-brand-yellow transition">Keunggulan</a></li>
+          <li><a href="#portfolio" class="hover:text-brand-yellow transition">Portfolio</a></li>
+          <li><a href="#harga" class="hover:text-brand-yellow transition">Paket Harga</a></li>
+          <li><a href="#faq" class="hover:text-brand-yellow transition">FAQ</a></li>
+          <li><a href="#kontak" class="hover:text-brand-yellow transition">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold mb-4">Kontak Kami</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li class="flex items-start gap-2">
+            <span class="text-brand-yellow mt-0.5">📍</span>
+            <span>Bumirejo, Karangawen, Demak, Jawa Tengah</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-brand-yellow mt-0.5">📞</span>
+            <a href="#" class="hover:text-brand-yellow transition">+6282322316366</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-brand-yellow mt-0.5">✉️</span>
+            <a href="mailto:agunguchiha54@gmail.com" class="hover:text-brand-yellow transition">agunguchiha54@gmail.com</a>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-brand-yellow mt-0.5">🕒</span>
+            <span>Senin - Sabtu, 09:00 - 16:00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-gray-500">© 2026 Webku.ai. All rights reserved. Made with ❤️ untuk UMKM Indonesia.</p>
+      <div class="flex gap-6 text-xs text-gray-500">
+        <a href="#" class="hover:text-brand-yellow transition">Privacy Policy</a>
+        <a href="#" class="hover:text-brand-yellow transition">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/6282322316366?text=Halo%20Webku.ai%2C%20saya%20mau%20tanya%20pembuatan%20website" class="fixed bottom-6 right-6 z-40 w-14 h-14 md:w-16 md:h-16 rounded-full bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-2xl shadow-green-500/50 transition animate-pulse-glow group">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="absolute -top-1 -right-1 w-4 h-4 bg-brand-red rounded-full animate-ping"></span>
+</a>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.style.background = 'rgba(0, 0, 0, 0.8)';
+      navbar.style.backdropFilter = 'blur(12px)';
+      navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+    } else {
+      navbar.style.background = 'transparent';
+      navbar.style.backdropFilter = 'none';
+      navbar.style.borderBottom = 'none';
+    }
+  });
+
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
+
